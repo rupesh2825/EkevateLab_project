@@ -1,0 +1,12 @@
+- name: Self-Healing Automation
+  hosts: localhost
+  become: yes
+  tasks:
+    - name: Restart NGINX
+      service:
+        name: nginx
+        state: restarted
+
+    - name: Log recovery action
+      shell: echo "$(date) - Restarted NGINX due to alert" >> /var/log/selfheal.log
+
